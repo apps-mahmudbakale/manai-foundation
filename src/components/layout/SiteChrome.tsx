@@ -27,7 +27,7 @@ export function Logo({ light = false }: { light?: boolean }) {
           Manai Support and Empowerment Foundation
         </span>
         <span className="block text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest2 text-gold">
-          Support. Empower. Flourish.
+          Lifting people, Building Communities.
         </span>
       </span>
     </Link>
