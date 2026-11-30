@@ -5,6 +5,7 @@ import { Reveal, SectionHeading } from '@/components/layout/SiteChrome';
 import NewsletterForm from '@/components/forms/NewsletterForm';
 import { ACTIVITIES, FOCUS_AREAS, IMG, UPLOAD, VALUES, CONTACT } from '@/content/organization';
 import { api, SitePage } from '@/services/api';
+import OngoingProjectsSection from '@/components/projects/OngoingProjectsSection';
 
   function Hero({ page }: { page?: SitePage | null }) {
     const eyebrow = page?.hero_eyebrow || 'Community is our common ground';
@@ -336,6 +337,7 @@ import { api, SitePage } from '@/services/api';
         <Intro />
         <Values />
         <FocusAreas />
+        <OngoingProjectsSection showViewAll limit={3} />
         <LatestActivities />
         <PartnerBand />
         <DonateAppeal />

@@ -4,6 +4,7 @@ import { ArrowRight, Compass, GraduationCap, HandHeart, Handshake } from 'lucide
 import { PageHero, Reveal, SectionHeading } from '@/components/layout/SiteChrome';
 import { ACTIVITIES, FOCUS_AREAS, IMG } from '@/content/organization';
 import { api, SitePage } from '@/services/api';
+import OngoingProjectsSection from '@/components/projects/OngoingProjectsSection';
 
 const AREAS = [
   {
@@ -113,6 +114,15 @@ export default function OurWorkPage() {
           </div>
         </div>
       </section>
+
+      {/* Ongoing Community Projects Section */}
+      <div id="projects">
+        <OngoingProjectsSection
+          eyebrow="Active Field Programs"
+          title="Ongoing Projects & Field Interventions"
+          subtitle="Explore the grassroots projects currently underway across our partner communities, with real-time funding progress and direct support pathways."
+        />
+      </div>
 
       <section className="section-pad bg-white">
         <div className="container-site">

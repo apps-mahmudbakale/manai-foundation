@@ -1,4 +1,5 @@
 import { useState, useEffect, type FormEvent } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { CheckCircle2, Lock, ShieldCheck } from 'lucide-react';
 import { PageHero, Reveal, SectionHeading } from '@/components/layout/SiteChrome';
 import { IMG } from '@/content/organization';
@@ -14,12 +15,21 @@ const PURPOSES = [
 ];
 
 export default function DonatePage() {
+  const [searchParams] = useSearchParams();
   const [page, setPage] = useState<SitePage | null>(null);
   const [frequency, setFrequency] = useState<'one_time' | 'monthly'>('one_time');
+
+  const projectParam = searchParams.get('project') || searchParams.get('purpose');
 
   useEffect(() => {
     api.getPage('donate').then(setPage).catch(() => {});
   }, []);
+
+  useEffect(() => {
+    if (projectParam) {
+      setPurpose(projectParam);
+    }
+  }, [projectParam]);
 
   const eyebrow = page?.hero_eyebrow || 'Donate';
   const title = page?.hero_title || 'Your support becomes strength.';
@@ -148,8 +158,11 @@ export default function DonatePage() {
                   <div className="mt-5">
                     <label htmlFor="d-purpose" className="field-label">Direct my gift to</label>
                     <select id="d-purpose" value={purpose} onChange={(e) => setPurpose(e.target.value)} className="field">
+                      {purpose && !PURPOSES.includes(purpose) && (
+                        <option value={purpose}>{purpose}</option>
+                      )}
                       {PURPOSES.map((p) => (
-                        <option key={p}>{p}</option>
+                        <option key={p} value={p}>{p}</option>
                       ))}
                     </select>
                   </div>
