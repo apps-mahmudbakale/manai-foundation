@@ -108,7 +108,7 @@ export function Reveal({ children, delay = 0 }: { children: ReactNode; delay?: n
     if (!ref || shown) return;
     const obs = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && setShown(true)),
-      { threshold: 0.15 }
+      { threshold: 0.05 }
     );
     obs.observe(ref);
     return () => obs.disconnect();

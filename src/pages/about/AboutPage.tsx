@@ -203,7 +203,7 @@ export default function AboutPage() {
 
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {team.map((member, i) => (
-              <Reveal key={member.id || i} delay={i * 80}>
+              <Reveal key={member.id || i} delay={(i % 4) * 80}>
                 <div className="group h-full overflow-hidden rounded-sm border border-slate-200/80 bg-white shadow-sm transition-all hover:border-gold/60 hover:shadow-md flex flex-col justify-between">
                   <div>
                     <div className="relative aspect-square w-full overflow-hidden bg-slate-100">

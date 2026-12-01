@@ -106,9 +106,9 @@ export default function AdminLayout() {
                 Connected
               </span>
             ) : neonStatus === false ? (
-              <span className="inline-flex items-center gap-1 font-medium text-amber-400" title="Running in dev-ready mode. Set DATABASE_URL to connect to live Neon DB.">
-                <span className="h-2 w-2 rounded-full bg-amber-400" />
-                Dev Ready
+              <span className="inline-flex items-center gap-1 font-medium text-red-400" title="DATABASE_URL is not configured. Changes are temporary and will not persist across server restarts.">
+                <span className="h-2 w-2 rounded-full bg-red-400" />
+                No DB (Temp)
               </span>
             ) : (
               <span className="text-slate-500">Checking...</span>

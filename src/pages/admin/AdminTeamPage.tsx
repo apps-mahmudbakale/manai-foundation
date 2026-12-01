@@ -11,10 +11,12 @@ import {
   Eye,
   EyeOff,
   ExternalLink,
+  Database,
+  AlertTriangle,
 } from 'lucide-react';
 import { api, TeamMemberItem } from '@/services/api';
 
-function compressImageToDataUrl(file: File, maxDim = 600): Promise<string> {
+function compressImageToDataUrl(file: File, maxDim = 500): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onerror = () => reject(new Error('Failed to read image file'));
@@ -41,7 +43,7 @@ function compressImageToDataUrl(file: File, maxDim = 600): Promise<string> {
           return;
         }
         ctx.drawImage(img, 0, 0, width, height);
-        resolve(canvas.toDataURL('image/jpeg', 0.84));
+        resolve(canvas.toDataURL('image/jpeg', 0.8));
       };
       img.src = reader.result as string;
     };
@@ -57,6 +59,7 @@ export default function AdminTeamPage() {
   const [editingMember, setEditingMember] = useState<TeamMemberItem | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
+  const [neonConnected, setNeonConnected] = useState<boolean | null>(null);
 
   // Form states
   const [name, setName] = useState('');
@@ -68,6 +71,10 @@ export default function AdminTeamPage() {
 
   useEffect(() => {
     loadMembers();
+    api
+      .checkHealth()
+      .then((res) => setNeonConnected(res.neonConnected))
+      .catch(() => setNeonConnected(false));
   }, []);
 
   async function loadMembers() {
@@ -205,6 +212,22 @@ export default function AdminTeamPage() {
           </button>
         </div>
       </div>
+
+      {/* Database Connection Warning */}
+      {neonConnected === false && (
+        <div className="rounded-xl border border-red-500/40 bg-red-950/30 p-4 text-xs text-red-200 flex items-start gap-3">
+          <AlertTriangle className="h-5 w-5 text-red-400 shrink-0 mt-0.5" />
+          <div className="space-y-1">
+            <p className="font-bold text-white flex items-center gap-1.5">
+              <Database className="h-3.5 w-3.5 text-red-400" />
+              Neon Database Not Connected (`DATABASE_URL` missing)
+            </p>
+            <p className="text-red-200/90 leading-relaxed">
+              Your site is currently running without a live Neon PostgreSQL connection. On Cloudflare Pages, in-memory changes are temporary across server isolates — adding a 5th or 6th team member can reset or appear to replace previous uploads until you add <code className="bg-slate-900 px-1.5 py-0.5 rounded text-amber-300">DATABASE_URL</code> in <strong>Cloudflare Pages → Settings → Environment variables</strong> (or <code className="bg-slate-900 px-1.5 py-0.5 rounded text-amber-300">.env</code> locally).
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* Search Bar */}
       <div className="relative">

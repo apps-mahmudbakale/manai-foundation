@@ -339,6 +339,7 @@ function jsonResponse(data: any, status = 200): Response {
     status,
     headers: {
       'Content-Type': 'application/json',
+      'Cache-Control': 'no-store, no-cache, must-revalidate',
       ...CORS_HEADERS,
     },
   });
@@ -1079,7 +1080,7 @@ export async function handleApiRequest(request: Request, env: ApiEnv = {}): Prom
         }
 
         const member = {
-          id: 't_' + Date.now(),
+          id: 't_' + crypto.randomUUID(),
           name,
           role,
           bio,
