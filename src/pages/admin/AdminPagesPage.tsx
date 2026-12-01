@@ -450,7 +450,7 @@ export default function AdminPagesPage() {
                             Photo Image URL
                           </label>
                           <input
-                            type="url"
+                            type="text"
                             value={m.image || ''}
                             onChange={(e) => {
                               const newTeam = [...(content.team || [])];
