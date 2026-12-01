@@ -6,6 +6,7 @@ import NewsletterForm from '@/components/forms/NewsletterForm';
 import { ACTIVITIES, FOCUS_AREAS, IMG, UPLOAD, VALUES, CONTACT } from '@/content/organization';
 import { api, SitePage } from '@/services/api';
 import OngoingProjectsSection from '@/components/projects/OngoingProjectsSection';
+import Seo from '@/components/seo/Seo';
 
   function Hero({ page }: { page?: SitePage | null }) {
     const eyebrow = page?.hero_eyebrow || 'Community is our common ground';
@@ -333,6 +334,34 @@ import OngoingProjectsSection from '@/components/projects/OngoingProjectsSection
 
     return (
       <>
+        <Seo
+          title="Manai Support and Empowerment Foundation | Lifting people, Building Communities."
+          description="Manai Support and Empowerment Foundation is a Nigerian nonprofit empowering youths, women, orphans, widows, and communities through humanitarian aid, skills development, and girl child education."
+          keywords={[
+            'Manai Support and Empowerment Foundation',
+            'Manai Foundation',
+            'Nigerian nonprofit',
+            'community empowerment Nigeria',
+            'youth and women empowerment',
+            'girl child education Nigeria',
+            'humanitarian aid Nigeria',
+          ]}
+          image={page?.hero_image || IMG('img(1).jpg')}
+          structuredData={{
+            '@context': 'https://schema.org',
+            '@type': 'NGO',
+            name: 'Manai Support and Empowerment Foundation',
+            alternateName: 'Manai Foundation',
+            url: 'https://manaisupportandempowermentfoundation.org/',
+            logo: IMG('logo.jpg'),
+            image: page?.hero_image || IMG('img(1).jpg'),
+            description:
+              'A Nigerian nonprofit organisation walking with people and communities as they build brighter, more self-sustaining futures.',
+            email: CONTACT.email,
+            telephone: CONTACT.phone,
+            areaServed: 'Nigeria',
+          }}
+        />
         <Hero page={page} />
         <Intro />
         <Values />

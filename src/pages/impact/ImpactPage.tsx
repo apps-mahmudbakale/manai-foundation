@@ -4,6 +4,7 @@ import { FileText, MapPin, MessageCircle, ShieldCheck } from 'lucide-react';
 import { PageHero, Reveal, SectionHeading } from '@/components/layout/SiteChrome';
 import { ACTIVITIES, CONTACT, IMG } from '@/content/organization';
 import { api, SitePage } from '@/services/api';
+import Seo from '@/components/seo/Seo';
 
 export default function ImpactPage() {
   const [page, setPage] = useState<SitePage | null>(null);
@@ -33,6 +34,17 @@ export default function ImpactPage() {
 
   return (
     <>
+      <Seo
+        title="Our Impact & Transparency"
+        description="Verified community impact, documented field activities, and international collaborations of Manai Support and Empowerment Foundation in Nigeria."
+        keywords={[
+          'Manai Foundation impact',
+          'Nigerian NGO transparency',
+          'ILO collaboration Nigeria',
+          'community outreach impact',
+        ]}
+        image={image}
+      />
       <PageHero
         eyebrow={eyebrow}
         title={title}

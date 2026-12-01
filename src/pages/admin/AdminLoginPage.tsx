@@ -3,6 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { ShieldCheck, Lock, Mail, ArrowRight, Loader2, Sparkles } from 'lucide-react';
 import { useAdminAuth } from '@/context/AdminAuthContext';
 import { api } from '@/services/api';
+import Seo from '@/components/seo/Seo';
 
 export default function AdminLoginPage() {
   const [email, setEmail] = useState('');
@@ -40,6 +41,11 @@ export default function AdminLoginPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-slate-950 px-4 py-12 text-slate-100 font-sans">
+      <Seo
+        title="Admin CMS Login"
+        description="Staff login for Manai Support and Empowerment Foundation CMS."
+        noindex
+      />
       <div className="w-full max-w-md">
         {/* Brand header */}
         <div className="text-center mb-8">

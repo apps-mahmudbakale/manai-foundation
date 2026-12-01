@@ -3,6 +3,7 @@ import { Building2, HandHeart, HeartHandshake, Megaphone, ShieldCheck, Sparkles 
 import { PageHero, Reveal, SectionHeading } from '@/components/layout/SiteChrome';
 import VolunteerForm from '@/components/forms/VolunteerForm';
 import { IMG } from '@/content/organization';
+import Seo from '@/components/seo/Seo';
 
 const PATHWAYS = [
   {
@@ -46,6 +47,17 @@ const PATHWAYS = [
 export default function GetInvolvedPage() {
   return (
     <>
+      <Seo
+        title="Get Involved — Volunteer & Partner With Us"
+        description="Volunteer your skills, sponsor a community project, or build an institutional partnership with Manai Support and Empowerment Foundation in Nigeria."
+        keywords={[
+          'volunteer Nigeria NGO',
+          'partner with Manai Foundation',
+          'sponsor community project Nigeria',
+          'NGO volunteering Nigeria',
+        ]}
+        image={IMG('img(2).jpg')}
+      />
       <PageHero
         eyebrow="Get involved"
         title="There is more we can do, together."

@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { useAdminAuth } from '@/context/AdminAuthContext';
 import { api } from '@/services/api';
+import Seo from '@/components/seo/Seo';
 
 export default function AdminLayout() {
   const { user, logout } = useAdminAuth();
@@ -48,6 +49,11 @@ export default function AdminLayout() {
 
   return (
     <div className="flex min-h-screen bg-slate-950 text-slate-100 font-sans">
+      <Seo
+        title="Admin CMS Portal"
+        description="Internal management portal for Manai Support and Empowerment Foundation."
+        noindex
+      />
       {/* Mobile sidebar backdrop */}
       {mobileMenuOpen && (
         <div

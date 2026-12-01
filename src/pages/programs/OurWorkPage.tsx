@@ -5,6 +5,7 @@ import { PageHero, Reveal, SectionHeading } from '@/components/layout/SiteChrome
 import { ACTIVITIES, FOCUS_AREAS, IMG } from '@/content/organization';
 import { api, SitePage } from '@/services/api';
 import OngoingProjectsSection from '@/components/projects/OngoingProjectsSection';
+import Seo from '@/components/seo/Seo';
 
 const AREAS = [
   {
@@ -45,6 +46,18 @@ export default function OurWorkPage() {
 
   return (
     <>
+      <Seo
+        title="Our Work & Ongoing Community Projects"
+        description="Explore ongoing community projects, capacity building, financial education workshops, and household empowerment initiatives by Manai Support and Empowerment Foundation."
+        keywords={[
+          'Manai Foundation projects',
+          'ongoing NGO projects Nigeria',
+          'community outreach Nigeria',
+          'ILO financial education workshop Abuja',
+          'household empowerment',
+        ]}
+        image={image}
+      />
       <PageHero
         eyebrow={eyebrow}
         title={title}

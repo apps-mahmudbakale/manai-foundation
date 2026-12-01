@@ -17,6 +17,7 @@ import {
 import { PageHero, Reveal, SectionHeading } from '@/components/layout/SiteChrome';
 import { AIMS_AND_OBJECTIVES, IMG, VALUES, Objective, TEAM_MEMBERS, TeamMember } from '@/content/organization';
 import { api, SitePage } from '@/services/api';
+import Seo from '@/components/seo/Seo';
 
 const VALUE_ICONS = [Heart, Scale, Users, Eye, Handshake];
 const OBJECTIVE_ICONS = [GraduationCap, HandHeart, Scale, TrendingUp, BookOpen, Handshake];
@@ -50,6 +51,34 @@ export default function AboutPage() {
 
   return (
     <>
+      <Seo
+        title="About Us — Mission, Aims, Objectives & Team"
+        description="Learn about Manai Support and Empowerment Foundation, our mission, constitutional aims and objectives, core values, and dedicated leadership team in Nigeria."
+        keywords={[
+          'About Manai Support and Empowerment Foundation',
+          'Manai Foundation team',
+          'Nigerian NGO mission',
+          'youth and women empowerment Nigeria',
+          'girl child education tertiary support',
+        ]}
+        image={image}
+        structuredData={{
+          '@context': 'https://schema.org',
+          '@type': 'AboutPage',
+          name: 'About Manai Support and Empowerment Foundation',
+          mainEntity: {
+            '@type': 'NGO',
+            name: 'Manai Support and Empowerment Foundation',
+            description: missionText,
+            member: team.map((m) => ({
+              '@type': 'Person',
+              name: m.name,
+              jobTitle: m.role,
+              description: m.bio,
+            })),
+          },
+        }}
+      />
       <PageHero
         eyebrow={eyebrow}
         title={title}

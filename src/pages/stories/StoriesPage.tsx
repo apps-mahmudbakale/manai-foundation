@@ -1,10 +1,22 @@
 import { Link } from 'react-router-dom';
 import { PageHero, Reveal, SectionHeading } from '@/components/layout/SiteChrome';
 import { ACTIVITIES, IMG } from '@/content/organization';
+import Seo from '@/components/seo/Seo';
 
 export default function StoriesPage() {
   return (
     <>
+      <Seo
+        title="Stories & Field News"
+        description="Field reports, community visits, ILO capacity building workshops, and partnership updates from Manai Support and Empowerment Foundation."
+        keywords={[
+          'Manai Foundation stories',
+          'field reports Nigeria NGO',
+          'financial education workshop Abuja',
+          'community outreach news',
+        ]}
+        image={IMG('contact.jpg')}
+      />
       <PageHero
         eyebrow="Stories & news"
         title="Real people. Practical action. Lasting hope."

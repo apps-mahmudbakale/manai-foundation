@@ -5,6 +5,7 @@ import { PageHero, Reveal, SectionHeading } from '@/components/layout/SiteChrome
 import ContactForm from '@/components/forms/ContactForm';
 import { CONTACT, IMG } from '@/content/organization';
 import { api, SitePage } from '@/services/api';
+import Seo from '@/components/seo/Seo';
 
 export default function ContactPage() {
   const [params] = useSearchParams();
@@ -33,6 +34,28 @@ export default function ContactPage() {
 
   return (
     <>
+      <Seo
+        title="Contact Us & Safeguarding Reporting"
+        description="Reach Manai Support and Empowerment Foundation via email, phone, or WhatsApp for partnerships, volunteering, or confidential safeguarding reports."
+        keywords={[
+          'contact Manai Foundation',
+          'Manai Support and Empowerment Foundation phone email',
+          'safeguarding Nigeria NGO',
+          'NGO partnership Nigeria',
+        ]}
+        image={image}
+        structuredData={{
+          '@context': 'https://schema.org',
+          '@type': 'ContactPage',
+          name: 'Contact Manai Support and Empowerment Foundation',
+          mainEntity: {
+            '@type': 'NGO',
+            name: 'Manai Support and Empowerment Foundation',
+            email,
+            telephone: phone,
+          },
+        }}
+      />
       <PageHero
         eyebrow={eyebrow}
         title={title}

@@ -4,6 +4,7 @@ import { CheckCircle2, Lock, ShieldCheck } from 'lucide-react';
 import { PageHero, Reveal, SectionHeading } from '@/components/layout/SiteChrome';
 import { IMG } from '@/content/organization';
 import { api, SitePage } from '@/services/api';
+import Seo from '@/components/seo/Seo';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const AMOUNTS = [5000, 10000, 25000, 50000];
@@ -80,6 +81,17 @@ export default function DonatePage() {
 
   return (
     <>
+      <Seo
+        title="Donate & Support Our Mission"
+        description="Support youth and women empowerment, girl child education, and humanitarian aid in Nigeria with a one-time or monthly donation pledge to Manai Support and Empowerment Foundation."
+        keywords={[
+          'donate Manai Foundation',
+          'support Nigerian nonprofit',
+          'charity donation Nigeria',
+          'girl child education donation',
+        ]}
+        image={image}
+      />
       <PageHero
         eyebrow={eyebrow}
         title={title}

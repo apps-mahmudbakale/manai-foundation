@@ -1,7 +1,8 @@
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { Reveal } from '@/components/layout/SiteChrome';
-import { ACTIVITIES } from '@/content/organization';
+import { ACTIVITIES, IMG } from '@/content/organization';
+import Seo from '@/components/seo/Seo';
 
 export default function StoryDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -10,6 +11,11 @@ export default function StoryDetailPage() {
   if (!activity) {
     return (
       <section className="section-pad bg-white">
+        <Seo
+          title="Story Not Found"
+          description="The requested story could not be found on Manai Support and Empowerment Foundation."
+          noindex
+        />
         <div className="container-site text-center">
           <h1 className="font-display text-3xl font-extrabold">Story not found</h1>
           <p className="mt-3 text-ink-muted">The story you are looking for does not exist.</p>
@@ -25,6 +31,29 @@ export default function StoryDetailPage() {
 
   return (
     <>
+      <Seo
+        title={activity.title}
+        description={activity.summary}
+        keywords={[activity.title, activity.category, 'Manai Foundation', 'Nigeria NGO']}
+        image={activity.image}
+        type="article"
+        structuredData={{
+          '@context': 'https://schema.org',
+          '@type': 'NewsArticle',
+          headline: activity.title,
+          description: activity.summary,
+          image: [activity.image],
+          articleSection: activity.category,
+          publisher: {
+            '@type': 'NGO',
+            name: 'Manai Support and Empowerment Foundation',
+            logo: {
+              '@type': 'ImageObject',
+              url: IMG('logo.jpg'),
+            },
+          },
+        }}
+      />
       <header className="relative isolate overflow-hidden bg-primary-navy">
         <img src={activity.image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-30" />
         <div className="absolute inset-0 bg-gradient-to-r from-primary-navy via-primary-navy/85 to-primary-navy/40" />
