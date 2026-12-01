@@ -242,6 +242,52 @@ async function seed() {
     `;
   }
   console.log(`✅ Site pages seeded (${initialPages.length} pages).`);
+
+  // 4. Seed Initial Team Members if empty
+  const existingTeam = await sql`SELECT COUNT(*)::int AS count FROM team_members;`;
+  if ((existingTeam[0]?.count || 0) === 0) {
+    const initialTeam = [
+      {
+        name: 'Tabitha Joseph',
+        role: 'Head of Account / Finance',
+        bio: 'Bsc.Ed Business Education, M.Tech Entrepreneurship. Lecturer, Niger State College of Education, Minna, Nigeria.',
+        image: '/images/team/tabitha-joseph.jpg',
+        display_order: 1,
+      },
+      {
+        name: 'Khadijah Saidu Jagaba',
+        role: 'Admin Officer',
+        bio: 'Bayero University, Kano; M.Sc. in view, Kaduna State University. Lecturer, Fati Lami Institute for Legal and Administrative Studies, Minna, Niger State, Nigeria.',
+        image: '/images/team/khadijah-saidu-jagaba.jpg',
+        display_order: 2,
+      },
+      {
+        name: 'Ahmed Sarki',
+        role: 'Public Relations Officer',
+        bio: 'B.Sc. in view, International Relations and Diplomacy, Global Wealth University, Togo.',
+        image: '/images/team/ahmed-sarki.jpg',
+        display_order: 3,
+      },
+      {
+        name: 'Nathaniel Garba',
+        role: 'Cinematographer',
+        bio: 'Film & TV Productions, Media & Technology Institute Ghana (MTIG).',
+        image: '/images/team/nathaniel-garba.jpg',
+        display_order: 4,
+      },
+    ];
+
+    for (const m of initialTeam) {
+      await sql`
+        INSERT INTO team_members (name, role, bio, image, display_order, active)
+        VALUES (${m.name}, ${m.role}, ${m.bio}, ${m.image}, ${m.display_order}, true);
+      `;
+    }
+    console.log(`✅ Team members seeded (${initialTeam.length} members).`);
+  } else {
+    console.log('ℹ️ Team members already present, skipping seed.');
+  }
+
   console.log('🎉 Seeding completed successfully!');
   process.exit(0);
 }

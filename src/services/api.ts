@@ -73,6 +73,17 @@ export interface SitePage {
   updated_at?: string;
 }
 
+export interface TeamMemberItem {
+  id: string;
+  name: string;
+  role: string;
+  bio: string;
+  image?: string;
+  display_order: number;
+  active: boolean;
+  created_at?: string;
+}
+
 export const api = {
   // Health
   checkHealth: async () => {
@@ -120,6 +131,11 @@ export const api = {
   getPublicProjects: async () => {
     const res = await fetch(`${API_BASE}/projects`);
     return handleResponse<ProjectItem[]>(res);
+  },
+
+  getPublicTeam: async () => {
+    const res = await fetch(`${API_BASE}/team`);
+    return handleResponse<TeamMemberItem[]>(res);
   },
 
   // ----------------------------------------------------
@@ -295,5 +311,45 @@ export const api = {
       body: JSON.stringify(pageData),
     });
     return handleResponse<SitePage>(res);
+  },
+
+  // Team Members CMS API
+  getAdminTeam: async () => {
+    const res = await fetch(`${API_BASE}/admin/team`, {
+      headers: { ...getAuthHeader() },
+    });
+    return handleResponse<TeamMemberItem[]>(res);
+  },
+
+  createAdminTeamMember: async (member: Partial<TeamMemberItem>) => {
+    const res = await fetch(`${API_BASE}/admin/team`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...getAuthHeader(),
+      },
+      body: JSON.stringify(member),
+    });
+    return handleResponse<TeamMemberItem>(res);
+  },
+
+  updateAdminTeamMember: async (id: string, member: Partial<TeamMemberItem>) => {
+    const res = await fetch(`${API_BASE}/admin/team/${id}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        ...getAuthHeader(),
+      },
+      body: JSON.stringify(member),
+    });
+    return handleResponse<TeamMemberItem>(res);
+  },
+
+  deleteAdminTeamMember: async (id: string) => {
+    const res = await fetch(`${API_BASE}/admin/team/${id}`, {
+      method: 'DELETE',
+      headers: { ...getAuthHeader() },
+    });
+    return handleResponse<{ success: boolean }>(res);
   },
 };

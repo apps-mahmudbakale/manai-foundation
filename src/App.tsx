@@ -20,6 +20,7 @@ import AdminLoginPage from '@/pages/admin/AdminLoginPage';
 import AdminDashboardPage from '@/pages/admin/AdminDashboardPage';
 import AdminPagesPage from '@/pages/admin/AdminPagesPage';
 import AdminProjectsPage from '@/pages/admin/AdminProjectsPage';
+import AdminTeamPage from '@/pages/admin/AdminTeamPage';
 import AdminMessagesPage from '@/pages/admin/AdminMessagesPage';
 import AdminVolunteersPage from '@/pages/admin/AdminVolunteersPage';
 import AdminDonationsPage from '@/pages/admin/AdminDonationsPage';
@@ -71,6 +72,7 @@ export default function App() {
             <Route index element={<AdminDashboardPage />} />
             <Route path="pages" element={<AdminPagesPage />} />
             <Route path="projects" element={<AdminProjectsPage />} />
+            <Route path="team" element={<AdminTeamPage />} />
             <Route path="messages" element={<AdminMessagesPage />} />
             <Route path="volunteers" element={<AdminVolunteersPage />} />
             <Route path="donations" element={<AdminDonationsPage />} />

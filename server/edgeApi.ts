@@ -119,6 +119,48 @@ const fallbackData = {
       created_at: new Date().toISOString(),
     },
   ],
+  team: [
+    {
+      id: '4',
+      name: 'Tabitha Joseph',
+      role: 'Head of Account / Finance',
+      bio: 'Bsc.Ed Business Education, M.Tech Entrepreneurship. Lecturer, Niger State College of Education, Minna, Nigeria.',
+      image: '/images/team/tabitha-joseph.jpg',
+      display_order: 1,
+      active: true,
+      created_at: new Date().toISOString(),
+    },
+    {
+      id: '5',
+      name: 'Khadijah Saidu Jagaba',
+      role: 'Admin Officer',
+      bio: 'Bayero University, Kano; M.Sc. in view, Kaduna State University. Lecturer, Fati Lami Institute for Legal and Administrative Studies, Minna, Niger State, Nigeria.',
+      image: '/images/team/khadijah-saidu-jagaba.jpg',
+      display_order: 2,
+      active: true,
+      created_at: new Date().toISOString(),
+    },
+    {
+      id: '6',
+      name: 'Ahmed Sarki',
+      role: 'Public Relations Officer',
+      bio: 'B.Sc. in view, International Relations and Diplomacy, Global Wealth University, Togo.',
+      image: '/images/team/ahmed-sarki.jpg',
+      display_order: 3,
+      active: true,
+      created_at: new Date().toISOString(),
+    },
+    {
+      id: '7',
+      name: 'Nathaniel Garba',
+      role: 'Cinematographer',
+      bio: 'Film & TV Productions, Media & Technology Institute Ghana (MTIG).',
+      image: '/images/team/nathaniel-garba.jpg',
+      display_order: 4,
+      active: true,
+      created_at: new Date().toISOString(),
+    },
+  ],
   pages: {
     home: {
       slug: 'home',
@@ -323,6 +365,31 @@ async function requireAdmin(request: Request, env: ApiEnv): Promise<AdminJwtPayl
   return payload;
 }
 
+async function ensureTeamTable(sql: any) {
+  await sql`
+    CREATE TABLE IF NOT EXISTS team_members (
+      id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+      name TEXT NOT NULL,
+      role TEXT NOT NULL,
+      bio TEXT NOT NULL,
+      image TEXT,
+      display_order INTEGER NOT NULL DEFAULT 0,
+      active BOOLEAN NOT NULL DEFAULT TRUE,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+  `;
+  const countRows = await sql`SELECT COUNT(*)::int AS count FROM team_members;`;
+  if ((countRows[0]?.count || 0) === 0) {
+    for (const m of fallbackData.team) {
+      await sql`
+        INSERT INTO team_members (name, role, bio, image, display_order, active)
+        VALUES (${m.name}, ${m.role}, ${m.bio}, ${m.image}, ${m.display_order}, ${m.active});
+      `;
+    }
+  }
+}
+
 export async function handleApiRequest(request: Request, env: ApiEnv = {}): Promise<Response> {
   if (request.method === 'OPTIONS') {
     return new Response(null, { status: 204, headers: CORS_HEADERS });
@@ -502,6 +569,35 @@ export async function handleApiRequest(request: Request, env: ApiEnv = {}): Prom
       return jsonResponse(page);
     }
 
+    if (path === '/api/team' && method === 'GET') {
+      if (sql) {
+        try {
+          const members = await sql`
+            SELECT * FROM team_members
+            WHERE active = TRUE
+            ORDER BY display_order ASC, created_at ASC;
+          `;
+          return jsonResponse(members);
+        } catch (err: any) {
+          if (err?.code === '42P01' || String(err?.message).includes('team_members')) {
+            await ensureTeamTable(sql);
+            const members = await sql`
+              SELECT * FROM team_members
+              WHERE active = TRUE
+              ORDER BY display_order ASC, created_at ASC;
+            `;
+            return jsonResponse(members);
+          }
+          throw err;
+        }
+      }
+      return jsonResponse(
+        fallbackData.team
+          .filter((m) => m.active)
+          .sort((a, b) => a.display_order - b.display_order)
+      );
+    }
+
     // ----------------------------------------------------
     // ADMIN AUTHENTICATION
     // ----------------------------------------------------
@@ -614,11 +710,24 @@ export async function handleApiRequest(request: Request, env: ApiEnv = {}): Prom
               COUNT(CASE WHEN status = 'published' THEN 1 END) AS published_projects
             FROM projects;
           `;
+          let teamStats: Record<string, any> = { total_team: 0, active_team: 0 };
+          try {
+            const [ts] = await sql`
+              SELECT
+                COUNT(*) AS total_team,
+                COUNT(CASE WHEN active = TRUE THEN 1 END) AS active_team
+              FROM team_members;
+            `;
+            teamStats = ts;
+          } catch {
+            // Table may not exist yet before first team load
+          }
           return jsonResponse({
             donations: donationStats,
             enquiries: enquiryStats,
             volunteers: volunteerStats,
             projects: projectStats,
+            team: teamStats,
           });
         }
 
@@ -646,6 +755,10 @@ export async function handleApiRequest(request: Request, env: ApiEnv = {}): Prom
           projects: {
             total_projects: fallbackData.projects.length,
             published_projects: fallbackData.projects.filter((p) => p.status === 'published').length,
+          },
+          team: {
+            total_team: fallbackData.team.length,
+            active_team: fallbackData.team.filter((m) => m.active).length,
           },
         });
       }
@@ -910,6 +1023,112 @@ export async function handleApiRequest(request: Request, env: ApiEnv = {}): Prom
             updated_at: new Date().toISOString(),
           };
           return jsonResponse(fallbackData.pages[slug]);
+        }
+      }
+
+      // ADMIN TEAM MEMBERS CRUD
+      if (path === '/api/admin/team' && method === 'GET') {
+        if (sql) {
+          try {
+            const members = await sql`
+              SELECT * FROM team_members ORDER BY display_order ASC, created_at ASC;
+            `;
+            return jsonResponse(members);
+          } catch (err: any) {
+            if (err?.code === '42P01' || String(err?.message).includes('team_members')) {
+              await ensureTeamTable(sql);
+              const members = await sql`
+                SELECT * FROM team_members ORDER BY display_order ASC, created_at ASC;
+              `;
+              return jsonResponse(members);
+            }
+            throw err;
+          }
+        }
+        return jsonResponse(
+          [...fallbackData.team].sort((a, b) => a.display_order - b.display_order)
+        );
+      }
+
+      if (path === '/api/admin/team' && method === 'POST') {
+        const { name, role, bio, image, display_order, active } = await parseBody(request);
+        if (!name || !role || !bio) {
+          return jsonResponse({ error: 'Name, role, and bio are required' }, 400);
+        }
+
+        if (sql) {
+          try {
+            const [created] = await sql`
+              INSERT INTO team_members (name, role, bio, image, display_order, active)
+              VALUES (${name}, ${role}, ${bio}, ${image || null}, ${Number(display_order) || 0}, ${active !== false})
+              RETURNING *;
+            `;
+            return jsonResponse(created, 201);
+          } catch (err: any) {
+            if (err?.code === '42P01' || String(err?.message).includes('team_members')) {
+              await ensureTeamTable(sql);
+              const [created] = await sql`
+                INSERT INTO team_members (name, role, bio, image, display_order, active)
+                VALUES (${name}, ${role}, ${bio}, ${image || null}, ${Number(display_order) || 0}, ${active !== false})
+                RETURNING *;
+              `;
+              return jsonResponse(created, 201);
+            }
+            throw err;
+          }
+        }
+
+        const member = {
+          id: 't_' + Date.now(),
+          name,
+          role,
+          bio,
+          image: image || null,
+          display_order: Number(display_order) || fallbackData.team.length + 1,
+          active: active !== false,
+          created_at: new Date().toISOString(),
+        };
+        fallbackData.team.push(member);
+        return jsonResponse(member, 201);
+      }
+
+      if (path.startsWith('/api/admin/team/')) {
+        const id = decodeURIComponent(path.slice('/api/admin/team/'.length));
+        if (method === 'PUT') {
+          const reqBody = await parseBody(request);
+          const { name, role, bio, image, display_order, active } = reqBody;
+
+          if (sql) {
+            const [updated] = await sql`
+              UPDATE team_members
+              SET
+                name = COALESCE(${name ?? null}, name),
+                role = COALESCE(${role ?? null}, role),
+                bio = COALESCE(${bio ?? null}, bio),
+                image = COALESCE(${image ?? null}, image),
+                display_order = COALESCE(${display_order ?? null}, display_order),
+                active = COALESCE(${active ?? null}, active),
+                updated_at = NOW()
+              WHERE id = ${id}
+              RETURNING *;
+            `;
+            if (!updated) return jsonResponse({ error: 'Team member not found' }, 404);
+            return jsonResponse(updated);
+          }
+
+          const index = fallbackData.team.findIndex((m) => m.id === id);
+          if (index === -1) return jsonResponse({ error: 'Team member not found' }, 404);
+          fallbackData.team[index] = { ...fallbackData.team[index], ...reqBody };
+          return jsonResponse(fallbackData.team[index]);
+        }
+
+        if (method === 'DELETE') {
+          if (sql) {
+            await sql`DELETE FROM team_members WHERE id = ${id};`;
+            return jsonResponse({ success: true });
+          }
+          fallbackData.team = fallbackData.team.filter((m) => m.id !== id);
+          return jsonResponse({ success: true });
         }
       }
     }

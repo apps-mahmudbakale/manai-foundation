@@ -24,9 +24,11 @@ const OBJECTIVE_ICONS = [GraduationCap, HandHeart, Scale, TrendingUp, BookOpen, 
 
 export default function AboutPage() {
   const [page, setPage] = useState<SitePage | null>(null);
+  const [apiTeam, setApiTeam] = useState<TeamMember[] | null>(null);
 
   useEffect(() => {
     api.getPage('about').then(setPage).catch(() => {});
+    api.getPublicTeam().then(setApiTeam).catch(() => {});
   }, []);
 
   const eyebrow = page?.hero_eyebrow || 'Who we are';
@@ -47,7 +49,7 @@ export default function AboutPage() {
     'Small, consistent action can create meaningful change.',
   ];
   const objectives: Objective[] = page?.content?.objectives || AIMS_AND_OBJECTIVES;
-  const team: TeamMember[] = page?.content?.team || TEAM_MEMBERS;
+  const team: TeamMember[] = apiTeam ?? page?.content?.team ?? TEAM_MEMBERS;
 
   return (
     <>

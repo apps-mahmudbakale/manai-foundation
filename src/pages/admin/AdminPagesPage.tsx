@@ -1,4 +1,5 @@
 import { useState, useEffect, FormEvent } from 'react';
+import { Link } from 'react-router-dom';
 import {
   FileText,
   Save,
@@ -6,8 +7,7 @@ import {
   CheckCircle2,
   Loader2,
   Layers,
-  Plus,
-  Trash2,
+  UserCheck,
 } from 'lucide-react';
 import { api, SitePage } from '@/services/api';
 
@@ -363,123 +363,24 @@ export default function AdminPagesPage() {
                   </div>
                 </div>
 
-                {/* Team Members Management */}
+                {/* Team Members Management Shortcut */}
                 <div className="pt-4 border-t border-slate-800">
-                  <div className="flex items-center justify-between mb-3">
-                    <label className="block text-xs font-semibold text-amber-400 uppercase tracking-wider">
-                      Leadership & Team Members
-                    </label>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const newTeam = [
-                          ...(content.team || []),
-                          {
-                            id: String(Date.now()),
-                            name: '',
-                            role: '',
-                            bio: '',
-                            image: '',
-                          },
-                        ];
-                        setContent({ ...content, team: newTeam });
-                      }}
-                      className="inline-flex items-center gap-1 rounded bg-slate-800 px-2.5 py-1 text-xs font-semibold text-amber-400 hover:bg-slate-700"
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border border-amber-500/30 bg-amber-500/5 p-4">
+                    <div>
+                      <p className="text-xs font-semibold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
+                        <UserCheck className="h-4 w-4" />
+                        Leadership & Team Members
+                      </p>
+                      <p className="mt-1 text-xs text-slate-300">
+                        Add, edit, reorder, or upload portraits for team members from the dedicated Team Manager.
+                      </p>
+                    </div>
+                    <Link
+                      to="/admin/team"
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-amber-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-amber-400 transition-colors"
                     >
-                      <Plus className="h-3 w-3" /> Add Member
-                    </button>
-                  </div>
-
-                  <div className="space-y-4">
-                    {(content.team || []).map((m: any, idx: number) => (
-                      <div key={m.id || idx} className="rounded-lg border border-slate-800 bg-slate-950 p-4 space-y-3">
-                        <div className="flex items-center justify-between border-b border-slate-800/80 pb-2">
-                          <span className="text-xs font-bold text-white">
-                            {m.name ? m.name : `Team Member #${idx + 1}`}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              const newTeam = (content.team || []).filter((_: any, i: number) => i !== idx);
-                              setContent({ ...content, team: newTeam });
-                            }}
-                            className="rounded p-1 text-red-400 hover:bg-red-950/40 hover:text-red-300"
-                            title="Remove team member"
-                          >
-                            <Trash2 className="h-3.5 w-3.5" />
-                          </button>
-                        </div>
-
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                          <div>
-                            <label className="block text-[11px] font-semibold text-slate-400 uppercase mb-1">
-                              Full Name
-                            </label>
-                            <input
-                              type="text"
-                              value={m.name || ''}
-                              onChange={(e) => {
-                                const newTeam = [...(content.team || [])];
-                                newTeam[idx] = { ...newTeam[idx], name: e.target.value };
-                                setContent({ ...content, team: newTeam });
-                              }}
-                              placeholder="e.g. Dr. Amina Yusuf"
-                              className="w-full rounded border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white focus:border-amber-400 focus:outline-none"
-                            />
-                          </div>
-                          <div>
-                            <label className="block text-[11px] font-semibold text-slate-400 uppercase mb-1">
-                              Role / Position
-                            </label>
-                            <input
-                              type="text"
-                              value={m.role || ''}
-                              onChange={(e) => {
-                                const newTeam = [...(content.team || [])];
-                                newTeam[idx] = { ...newTeam[idx], role: e.target.value };
-                                setContent({ ...content, team: newTeam });
-                              }}
-                              placeholder="e.g. Executive Director"
-                              className="w-full rounded border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white focus:border-amber-400 focus:outline-none"
-                            />
-                          </div>
-                        </div>
-
-                        <div>
-                          <label className="block text-[11px] font-semibold text-slate-400 uppercase mb-1">
-                            Photo Image URL
-                          </label>
-                          <input
-                            type="text"
-                            value={m.image || ''}
-                            onChange={(e) => {
-                              const newTeam = [...(content.team || [])];
-                              newTeam[idx] = { ...newTeam[idx], image: e.target.value };
-                              setContent({ ...content, team: newTeam });
-                            }}
-                            placeholder="https://images.unsplash.com/... or /img/..."
-                            className="w-full rounded border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-white focus:border-amber-400 focus:outline-none"
-                          />
-                        </div>
-
-                        <div>
-                          <label className="block text-[11px] font-semibold text-slate-400 uppercase mb-1">
-                            Brief Bio
-                          </label>
-                          <textarea
-                            rows={2}
-                            value={m.bio || ''}
-                            onChange={(e) => {
-                              const newTeam = [...(content.team || [])];
-                              newTeam[idx] = { ...newTeam[idx], bio: e.target.value };
-                              setContent({ ...content, team: newTeam });
-                            }}
-                            placeholder="Brief biographical description..."
-                            className="w-full rounded border border-slate-700 bg-slate-900 p-2 text-xs text-slate-300 focus:border-amber-400 focus:outline-none"
-                          />
-                        </div>
-                      </div>
-                    ))}
+                      Manage Team Members ➔
+                    </Link>
                   </div>
                 </div>
               </div>

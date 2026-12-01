@@ -98,6 +98,19 @@ CREATE TABLE IF NOT EXISTS site_pages (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+-- 8. Leadership & Team Members
+CREATE TABLE IF NOT EXISTS team_members (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  name TEXT NOT NULL,
+  role TEXT NOT NULL,
+  bio TEXT NOT NULL,
+  image TEXT,
+  display_order INTEGER NOT NULL DEFAULT 0,
+  active BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
 -- Indices for performance
 CREATE INDEX IF NOT EXISTS idx_contact_enquiries_status ON contact_enquiries(status);
 CREATE INDEX IF NOT EXISTS idx_contact_enquiries_type ON contact_enquiries(enquiry_type);
@@ -105,3 +118,4 @@ CREATE INDEX IF NOT EXISTS idx_volunteer_status ON volunteer_applications(status
 CREATE INDEX IF NOT EXISTS idx_donations_status ON donation_pledges(status);
 CREATE INDEX IF NOT EXISTS idx_projects_slug ON projects(slug);
 CREATE INDEX IF NOT EXISTS idx_projects_status ON projects(status);
+CREATE INDEX IF NOT EXISTS idx_team_members_order ON team_members(display_order, created_at);

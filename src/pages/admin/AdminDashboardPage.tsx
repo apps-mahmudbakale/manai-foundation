@@ -4,6 +4,7 @@ import {
   HeartHandshake,
   Mail,
   Users,
+  UserCheck,
   FolderKanban,
   AlertTriangle,
   ArrowUpRight,
@@ -54,7 +55,14 @@ export default function AdminDashboardPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            to="/admin/team"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800 transition-colors"
+          >
+            <UserCheck className="h-3.5 w-3.5 text-amber-400" />
+            + Add Team Member
+          </Link>
           <Link
             to="/admin/projects"
             className="inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-amber-400 transition-colors shadow-sm"
