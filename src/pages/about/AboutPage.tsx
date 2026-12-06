@@ -15,7 +15,7 @@ import {
   Users,
 } from 'lucide-react';
 import { PageHero, Reveal, SectionHeading } from '@/components/layout/SiteChrome';
-import { AIMS_AND_OBJECTIVES, IMG, VALUES, Objective, TEAM_MEMBERS, TeamMember } from '@/content/organization';
+import { AIMS_AND_OBJECTIVES, IMG, VALUES, Objective, TEAM_MEMBERS, TeamMember, sortTeamMembers } from '@/content/organization';
 import { api, SitePage } from '@/services/api';
 import Seo from '@/components/seo/Seo';
 
@@ -40,7 +40,7 @@ export default function AboutPage() {
   const missionTitle = page?.content?.mission_title || 'We help people move from surviving to thriving.';
   const missionText =
     page?.content?.mission_text ||
-    'Manai Foundation is a community-focused organisation committed to support, empowerment and positive social change. We listen first, respond with purpose and keep people at the centre of every initiative.';
+    'Manai Foundation is a community-focused organisation committed to support, empowerment, climate action, and the elimination of child labour in partnership with the ILO. We listen first, respond with purpose and keep people at the centre of every initiative.';
   const beliefsTitle = page?.content?.beliefs_title || 'What we believe';
   const beliefsSubtitle = page?.content?.beliefs_subtitle || 'Change grows when people are seen, heard and supported.';
   const beliefs = page?.content?.beliefs || [
@@ -49,17 +49,18 @@ export default function AboutPage() {
     'Small, consistent action can create meaningful change.',
   ];
   const objectives: Objective[] = page?.content?.objectives || AIMS_AND_OBJECTIVES;
-  const team: TeamMember[] = apiTeam ?? page?.content?.team ?? TEAM_MEMBERS;
+  const team: TeamMember[] = sortTeamMembers(apiTeam ?? page?.content?.team ?? TEAM_MEMBERS);
 
   return (
     <>
       <Seo
         title="About Us — Mission, Aims, Objectives & Team"
-        description="Learn about Manai Support and Empowerment Foundation, our mission, constitutional aims and objectives, core values, and dedicated leadership team in Nigeria."
+        description="Learn about Manai Support and Empowerment Foundation, our mission, ILO partnership to eliminate child labour, climate action work, core values, and leadership team in Nigeria."
         keywords={[
           'About Manai Support and Empowerment Foundation',
           'Manai Foundation team',
-          'Nigerian NGO mission',
+          'elimination of child labour ILO Nigeria',
+          'climate action climate change Nigeria',
           'youth and women empowerment Nigeria',
           'girl child education tertiary support',
         ]}

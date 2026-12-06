@@ -1,32 +1,31 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Compass, GraduationCap, HandHeart, Handshake } from 'lucide-react';
+import { ArrowRight, Compass, HandHeart, Handshake, Leaf, ShieldCheck } from 'lucide-react';
 import { PageHero, Reveal, SectionHeading } from '@/components/layout/SiteChrome';
 import { ACTIVITIES, FOCUS_AREAS, IMG } from '@/content/organization';
 import { api, SitePage } from '@/services/api';
-import OngoingProjectsSection from '@/components/projects/OngoingProjectsSection';
 import Seo from '@/components/seo/Seo';
 
 const AREAS = [
   {
-    icon: HandHeart,
-    title: 'Community outreach & engagement',
-    text: 'Manai begins every initiative by listening — introducing the foundation in the communities where we work, sharing the goodwill we intend to bring, and seeking cooperation so that progress is shared work.',
+    icon: ShieldCheck,
+    title: 'Elimination of child labour (ILO partnership)',
+    text: 'Working alongside the International Labour Organization (ILO) and Community Child Labour Monitoring Committees (CCLMC), we campaign to eliminate child labour in artisanal mining, cocoa farms, and child trafficking across our society.',
   },
   {
-    icon: GraduationCap,
-    title: 'Capacity building & financial education',
-    text: 'Through workshops and staff development — including International Labour Organization (ILO) training on financial education in Abuja — we strengthen the knowledge that households and communities can build on.',
+    icon: Leaf,
+    title: 'Climate action & climate change resilience',
+    text: 'We integrate climate action into our grassroots work — raising awareness on climate change, supporting sustainable household practices, and helping vulnerable communities build resilience against environmental shocks.',
+  },
+  {
+    icon: HandHeart,
+    title: 'Community outreach & engagement',
+    text: 'Manai begins every initiative by listening — introducing the foundation in the communities where we work, supporting children’s education, and seeking cooperation so that progress is shared work.',
   },
   {
     icon: Compass,
-    title: 'Household support & empowerment',
-    text: 'Practical support for mothers, children, families and households — turning potential into possibility through resources and opportunities that outlast a single event.',
-  },
-  {
-    icon: Handshake,
-    title: 'Partnership & collaboration',
-    text: 'We work with institutions and development partners who share our values. Our growing collaboration with the ILO includes workshops and screening exercises hosted at our office.',
+    title: 'Household support, empowerment & partnership',
+    text: 'Practical support for women, youth, orphans, widows, and families — working with local leaders, civil society, and international partners like the ILO to create lasting social change.',
   },
 ];
 
@@ -47,14 +46,14 @@ export default function OurWorkPage() {
   return (
     <>
       <Seo
-        title="Our Work & Ongoing Community Projects"
-        description="Explore ongoing community projects, capacity building, financial education workshops, and household empowerment initiatives by Manai Support and Empowerment Foundation."
+        title="Our Work — Child Labour Elimination, Climate Action & Empowerment"
+        description="Explore Manai Support and Empowerment Foundation’s work in eliminating child labour with the ILO (artisanal mining, cocoa farms, child trafficking), climate action, and community empowerment."
         keywords={[
-          'Manai Foundation projects',
-          'ongoing NGO projects Nigeria',
-          'community outreach Nigeria',
-          'ILO financial education workshop Abuja',
-          'household empowerment',
+          'Manai Foundation our work',
+          'elimination of child labour Nigeria',
+          'ILO artisanal mining cocoa farms child trafficking',
+          'climate action climate change Nigeria NGO',
+          'community empowerment Nigeria',
         ]}
         image={image}
       />
@@ -127,15 +126,6 @@ export default function OurWorkPage() {
           </div>
         </div>
       </section>
-
-      {/* Ongoing Community Projects Section */}
-      <div id="projects">
-        <OngoingProjectsSection
-          eyebrow="Active Field Programs"
-          title="Ongoing Projects & Field Interventions"
-          subtitle="Explore the grassroots projects currently underway across our partner communities, with real-time funding progress and direct support pathways."
-        />
-      </div>
 
       <section className="section-pad bg-white">
         <div className="container-site">

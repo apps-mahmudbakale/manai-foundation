@@ -5,7 +5,6 @@ import { Reveal, SectionHeading } from '@/components/layout/SiteChrome';
 import NewsletterForm from '@/components/forms/NewsletterForm';
 import { ACTIVITIES, FOCUS_AREAS, IMG, UPLOAD, VALUES, CONTACT } from '@/content/organization';
 import { api, SitePage } from '@/services/api';
-import OngoingProjectsSection from '@/components/projects/OngoingProjectsSection';
 import Seo from '@/components/seo/Seo';
 
   function Hero({ page }: { page?: SitePage | null }) {
@@ -234,7 +233,7 @@ import Seo from '@/components/seo/Seo';
           </p>
           <span className="hidden h-6 w-px bg-slate-200 sm:block" aria-hidden="true" />
           <p className="text-sm text-ink-muted">
-            Financial education workshop · Abuja · Screening exercise at our office
+            Elimination of child labour in artisanal mining, cocoa farms &amp; child trafficking · Abuja &amp; partner communities
           </p>
         </div>
       </section>
@@ -336,15 +335,15 @@ import Seo from '@/components/seo/Seo';
       <>
         <Seo
           title="Manai Support and Empowerment Foundation | Lifting people, Building Communities."
-          description="Manai Support and Empowerment Foundation is a Nigerian nonprofit empowering youths, women, orphans, widows, and communities through humanitarian aid, skills development, and girl child education."
+          description="Manai Support and Empowerment Foundation is a Nigerian nonprofit working with communities and the ILO to eliminate child labour in artisanal mining, cocoa farms, and child trafficking, advance climate action, and empower youth, women, and children."
           keywords={[
             'Manai Support and Empowerment Foundation',
             'Manai Foundation',
-            'Nigerian nonprofit',
-            'community empowerment Nigeria',
+            'elimination of child labour Nigeria',
+            'ILO child labour artisanal mining cocoa farms child trafficking',
+            'climate action climate change Nigeria NGO',
             'youth and women empowerment',
             'girl child education Nigeria',
-            'humanitarian aid Nigeria',
           ]}
           image={page?.hero_image || IMG('img(1).jpg')}
           structuredData={{
@@ -366,7 +365,6 @@ import Seo from '@/components/seo/Seo';
         <Intro />
         <Values />
         <FocusAreas />
-        <OngoingProjectsSection showViewAll limit={3} />
         <LatestActivities />
         <PartnerBand />
         <DonateAppeal />

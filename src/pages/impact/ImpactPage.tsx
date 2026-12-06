@@ -27,8 +27,8 @@ export default function ImpactPage() {
 
   const stats = page?.content?.stats || [
     { value: '2', label: 'Communities where we work directly' },
-    { value: '4', label: 'Documented field activities published' },
-    { value: '4', label: 'Staff trained via ILO workshop, Abuja' },
+    { value: '8', label: 'Documented field activities published' },
+    { value: '4', label: 'Staff trained with ILO on child labour elimination' },
     { value: '1', label: 'International partner collaboration (ILO)' },
   ];
 
@@ -36,12 +36,12 @@ export default function ImpactPage() {
     <>
       <Seo
         title="Our Impact & Transparency"
-        description="Verified community impact, documented field activities, and international collaborations of Manai Support and Empowerment Foundation in Nigeria."
+        description="Verified community impact, ILO child labour elimination collaborations, climate action, and documented field activities of Manai Support and Empowerment Foundation in Nigeria."
         keywords={[
           'Manai Foundation impact',
           'Nigerian NGO transparency',
-          'ILO collaboration Nigeria',
-          'community outreach impact',
+          'ILO elimination of child labour Nigeria',
+          'climate action Nigeria',
         ]}
         image={image}
       />

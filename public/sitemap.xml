@@ -26,13 +26,37 @@
   </url>
   <url>
     <loc>https://manaisupportandempowermentfoundation.org/stories</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://manaisupportandempowermentfoundation.org/stories/financial-education-workshop</loc>
-    <lastmod>2026-12-01</lastmod>
+    <loc>https://manaisupportandempowermentfoundation.org/stories/childrens-day-education-support</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://manaisupportandempowermentfoundation.org/stories/cclmc-community-outreach</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://manaisupportandempowermentfoundation.org/stories/red-card-to-child-labour-dialogue</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://manaisupportandempowermentfoundation.org/stories/stakeholder-empowerment-workshop</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://manaisupportandempowermentfoundation.org/stories/ilo-child-labour-elimination-workshop</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

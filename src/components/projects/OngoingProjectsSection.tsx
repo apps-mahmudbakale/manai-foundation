@@ -25,7 +25,7 @@ const DEFAULT_PROJECTS: ProjectItem[] = [
     raised_amount: 1850000,
     featured: true,
     status: 'published',
-    image_url: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80',
+    image_url: '/images/field/childrens-day-books.jpg',
     created_at: new Date().toISOString(),
   },
   {
@@ -39,7 +39,7 @@ const DEFAULT_PROJECTS: ProjectItem[] = [
     raised_amount: 2400000,
     featured: true,
     status: 'published',
-    image_url: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1200&q=80',
+    image_url: '/images/field/stakeholder-group.jpg',
     created_at: new Date().toISOString(),
   },
   {
@@ -53,7 +53,7 @@ const DEFAULT_PROJECTS: ProjectItem[] = [
     raised_amount: 1200000,
     featured: false,
     status: 'published',
-    image_url: 'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=1200&q=80',
+    image_url: '/images/field/cclmc-outreach-1.jpg',
     created_at: new Date().toISOString(),
   },
 ];

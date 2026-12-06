@@ -39,7 +39,7 @@ const PATHWAYS = [
   {
     icon: ShieldCheck,
     title: 'Development partnership',
-    text: 'We welcome collaboration with NGOs, government and international agencies — as our ILO work shows.',
+    text: 'We welcome collaboration with NGOs, government and international agencies — including our ILO partnership to eliminate child labour in artisanal mining, cocoa farms, and child trafficking, as well as community climate action.',
     cta: { label: 'Reach out', to: '/contact?s=partnership' },
   },
 ];

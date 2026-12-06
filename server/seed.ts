@@ -34,19 +34,19 @@ async function seed() {
       raised_amount: 1850000,
       featured: true,
       status: 'published',
-      image_url: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80',
+      image_url: '/images/field/childrens-day-books.jpg',
     },
     {
       title: 'Women Livelihood & Vocational Empowerment',
       slug: 'women-livelihood-empowerment',
       category: 'Livelihoods',
-      summary: 'Equipping female household heads with vocational skills, financial literacy, and micro-grants.',
+      summary: 'Equipping female household heads with vocational skills, climate-resilient practices, and micro-grants.',
       body: 'When you empower a woman, you empower an entire household. Our vocational cohorts provide hands-on tailoring, catering, and business management training.',
       target_amount: 5000000,
       raised_amount: 2400000,
       featured: true,
       status: 'published',
-      image_url: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1200&q=80',
+      image_url: '/images/field/stakeholder-group.jpg',
     },
     {
       title: 'Primary Health & Maternal Nutrition Outreach',
@@ -58,7 +58,7 @@ async function seed() {
       raised_amount: 1200000,
       featured: false,
       status: 'published',
-      image_url: 'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=1200&q=80',
+      image_url: '/images/field/cclmc-outreach-1.jpg',
     },
   ];
 
@@ -197,9 +197,9 @@ async function seed() {
         verified_subtitle: 'Rather than display unverified numbers, we present the foundation’s documented activity — each record drawn from Manai’s published field reports.',
         stats: [
           { value: '2', label: 'Communities where we work directly' },
-          { value: '4', label: 'Documented field activities published' },
-          { value: '4', label: 'Staff trained via ILO workshop, Abuja' },
-          { value: '1', label: 'International partner collaboration (ILO)' },
+          { value: '8', label: 'Documented field activities published' },
+          { value: '4', label: 'Staff trained with ILO on child labour elimination' },
+          { value: '1', label: 'International partner collaboration (ILO — Child Labour Elimination)' },
         ],
       },
     },
@@ -248,17 +248,17 @@ async function seed() {
   if ((existingTeam[0]?.count || 0) === 0) {
     const initialTeam = [
       {
-        name: 'Tabitha Joseph',
-        role: 'Head of Account / Finance',
-        bio: 'Bsc.Ed Business Education, M.Tech Entrepreneurship. Lecturer, Niger State College of Education, Minna, Nigeria.',
-        image: '/images/team/tabitha-joseph.jpg',
-        display_order: 1,
-      },
-      {
         name: 'Khadijah Saidu Jagaba',
         role: 'Admin Officer',
         bio: 'Bayero University, Kano; M.Sc. in view, Kaduna State University. Lecturer, Fati Lami Institute for Legal and Administrative Studies, Minna, Niger State, Nigeria.',
         image: '/images/team/khadijah-saidu-jagaba.jpg',
+        display_order: 1,
+      },
+      {
+        name: 'Tabitha Joseph',
+        role: 'Head of Account / Finance',
+        bio: 'Bsc.Ed Business Education, M.Tech Entrepreneurship. Lecturer, Niger State College of Education, Minna, Nigeria.',
+        image: '/images/team/tabitha-joseph.jpg',
         display_order: 2,
       },
       {
