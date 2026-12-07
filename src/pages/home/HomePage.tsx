@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Compass, HandHeart, HeartHandshake, ShieldCheck, Sparkles, Users } from 'lucide-react';
 import { Reveal, SectionHeading } from '@/components/layout/SiteChrome';
 import NewsletterForm from '@/components/forms/NewsletterForm';
-import { ACTIVITIES, FOCUS_AREAS, IMG, UPLOAD, VALUES, CONTACT } from '@/content/organization';
+import { ACTIVITIES, Activity, FOCUS_AREAS, IMG, UPLOAD, VALUES, CONTACT } from '@/content/organization';
 import { api, SitePage } from '@/services/api';
 import Seo from '@/components/seo/Seo';
 
@@ -171,8 +171,8 @@ import Seo from '@/components/seo/Seo';
     );
   }
 
-  function LatestActivities() {
-    const latest = ACTIVITIES.filter((a) => a.featured);
+  function LatestActivities({ stories }: { stories: Activity[] }) {
+    const latest = stories.filter((a) => a.featured);
     return (
       <section className="section-pad bg-primary-light">
         <div className="container-site">
@@ -326,9 +326,16 @@ import Seo from '@/components/seo/Seo';
 
   export default function HomePage() {
     const [page, setPage] = useState<SitePage | null>(null);
+    const [stories, setStories] = useState<Activity[]>(ACTIVITIES);
 
     useEffect(() => {
       api.getPage('home').then(setPage).catch(() => { });
+      api
+        .getPublicStories()
+        .then((data) => {
+          if (Array.isArray(data) && data.length > 0) setStories(data);
+        })
+        .catch(() => {});
     }, []);
 
     return (
@@ -365,7 +372,7 @@ import Seo from '@/components/seo/Seo';
         <Intro />
         <Values />
         <FocusAreas />
-        <LatestActivities />
+        <LatestActivities stories={stories} />
         <PartnerBand />
         <DonateAppeal />
         <SafeguardNote />

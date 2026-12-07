@@ -84,6 +84,22 @@ export interface TeamMemberItem {
   created_at?: string;
 }
 
+export interface StoryItem {
+  id?: string;
+  slug: string;
+  title: string;
+  category: string;
+  summary: string;
+  body: string[];
+  image: string;
+  gallery: string[];
+  featured?: boolean;
+  published?: boolean;
+  display_order?: number;
+  created_at?: string;
+  updated_at?: string;
+}
+
 export const api = {
   // Health
   checkHealth: async () => {
@@ -136,6 +152,16 @@ export const api = {
   getPublicTeam: async () => {
     const res = await fetch(`${API_BASE}/team`);
     return handleResponse<TeamMemberItem[]>(res);
+  },
+
+  getPublicStories: async () => {
+    const res = await fetch(`${API_BASE}/stories`);
+    return handleResponse<StoryItem[]>(res);
+  },
+
+  getPublicStory: async (slug: string) => {
+    const res = await fetch(`${API_BASE}/stories/${encodeURIComponent(slug)}`);
+    return handleResponse<StoryItem>(res);
   },
 
   // ----------------------------------------------------
@@ -347,6 +373,46 @@ export const api = {
 
   deleteAdminTeamMember: async (id: string) => {
     const res = await fetch(`${API_BASE}/admin/team/${id}`, {
+      method: 'DELETE',
+      headers: { ...getAuthHeader() },
+    });
+    return handleResponse<{ success: boolean }>(res);
+  },
+
+  // Stories & Field News CMS API
+  getAdminStories: async () => {
+    const res = await fetch(`${API_BASE}/admin/stories`, {
+      headers: { ...getAuthHeader() },
+    });
+    return handleResponse<StoryItem[]>(res);
+  },
+
+  createAdminStory: async (story: Partial<StoryItem>) => {
+    const res = await fetch(`${API_BASE}/admin/stories`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...getAuthHeader(),
+      },
+      body: JSON.stringify(story),
+    });
+    return handleResponse<StoryItem>(res);
+  },
+
+  updateAdminStory: async (id: string, story: Partial<StoryItem>) => {
+    const res = await fetch(`${API_BASE}/admin/stories/${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        ...getAuthHeader(),
+      },
+      body: JSON.stringify(story),
+    });
+    return handleResponse<StoryItem>(res);
+  },
+
+  deleteAdminStory: async (id: string) => {
+    const res = await fetch(`${API_BASE}/admin/stories/${encodeURIComponent(id)}`, {
       method: 'DELETE',
       headers: { ...getAuthHeader() },
     });

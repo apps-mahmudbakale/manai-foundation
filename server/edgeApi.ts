@@ -1,6 +1,7 @@
 import { neon } from '@neondatabase/serverless';
 import bcrypt from 'bcryptjs';
 import { generateJwt, verifyJwt, AdminJwtPayload } from './webJwt';
+import { ACTIVITIES } from '../src/content/organization';
 
 export interface ApiEnv {
   DATABASE_URL?: string;
@@ -326,6 +327,20 @@ const fallbackData = {
       updated_at: new Date().toISOString(),
     },
   } as Record<string, any>,
+  stories: ACTIVITIES.map((a, idx) => ({
+    id: `story_${idx + 1}`,
+    slug: a.slug,
+    title: a.title,
+    category: a.category,
+    summary: a.summary,
+    body: a.body,
+    image: a.image,
+    gallery: a.gallery,
+    featured: Boolean(a.featured),
+    published: true,
+    display_order: idx + 1,
+    created_at: new Date().toISOString(),
+  })),
 };
 
 const CORS_HEADERS: Record<string, string> = {
@@ -386,6 +401,63 @@ async function ensureTeamTable(sql: any) {
       await sql`
         INSERT INTO team_members (name, role, bio, image, display_order, active)
         VALUES (${m.name}, ${m.role}, ${m.bio}, ${m.image}, ${m.display_order}, ${m.active});
+      `;
+    }
+  }
+}
+
+function normalizeStoryRow(row: any) {
+  return {
+    ...row,
+    body: Array.isArray(row.body)
+      ? row.body
+      : typeof row.body === 'string'
+        ? JSON.parse(row.body)
+        : [],
+    gallery: Array.isArray(row.gallery)
+      ? row.gallery
+      : typeof row.gallery === 'string'
+        ? JSON.parse(row.gallery)
+        : [],
+  };
+}
+
+async function ensureStoriesTable(sql: any) {
+  await sql`
+    CREATE TABLE IF NOT EXISTS stories (
+      id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+      slug TEXT UNIQUE NOT NULL,
+      title TEXT NOT NULL,
+      category TEXT NOT NULL,
+      summary TEXT NOT NULL,
+      body JSONB NOT NULL DEFAULT '[]'::jsonb,
+      image TEXT NOT NULL,
+      gallery JSONB NOT NULL DEFAULT '[]'::jsonb,
+      featured BOOLEAN NOT NULL DEFAULT FALSE,
+      published BOOLEAN NOT NULL DEFAULT TRUE,
+      display_order INTEGER NOT NULL DEFAULT 0,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+  `;
+  const countRows = await sql`SELECT COUNT(*)::int AS count FROM stories;`;
+  if ((countRows[0]?.count || 0) === 0) {
+    for (const s of fallbackData.stories) {
+      await sql`
+        INSERT INTO stories (slug, title, category, summary, body, image, gallery, featured, published, display_order)
+        VALUES (
+          ${s.slug},
+          ${s.title},
+          ${s.category},
+          ${s.summary},
+          ${JSON.stringify(s.body)}::jsonb,
+          ${s.image},
+          ${JSON.stringify(s.gallery)}::jsonb,
+          ${Boolean(s.featured)},
+          ${s.published !== false},
+          ${s.display_order || 0}
+        )
+        ON CONFLICT (slug) DO NOTHING;
       `;
     }
   }
@@ -597,6 +669,61 @@ export async function handleApiRequest(request: Request, env: ApiEnv = {}): Prom
           .filter((m) => m.active)
           .sort((a, b) => a.display_order - b.display_order)
       );
+    }
+
+    if (path === '/api/stories' && method === 'GET') {
+      if (sql) {
+        try {
+          const rows = await sql`
+            SELECT * FROM stories
+            WHERE published = TRUE
+            ORDER BY display_order ASC, created_at DESC;
+          `;
+          return jsonResponse(rows.map(normalizeStoryRow));
+        } catch (err: any) {
+          if (err?.code === '42P01' || String(err?.message).includes('stories')) {
+            await ensureStoriesTable(sql);
+            const rows = await sql`
+              SELECT * FROM stories
+              WHERE published = TRUE
+              ORDER BY display_order ASC, created_at DESC;
+            `;
+            return jsonResponse(rows.map(normalizeStoryRow));
+          }
+          throw err;
+        }
+      }
+      return jsonResponse(
+        fallbackData.stories
+          .filter((s) => s.published !== false)
+          .sort((a, b) => (a.display_order || 0) - (b.display_order || 0))
+      );
+    }
+
+    if (path.startsWith('/api/stories/') && method === 'GET') {
+      const slug = decodeURIComponent(path.slice('/api/stories/'.length));
+      if (sql) {
+        try {
+          const rows = await sql`
+            SELECT * FROM stories WHERE slug = ${slug} AND published = TRUE LIMIT 1;
+          `;
+          if (!rows[0]) return jsonResponse({ error: 'Story not found' }, 404);
+          return jsonResponse(normalizeStoryRow(rows[0]));
+        } catch (err: any) {
+          if (err?.code === '42P01' || String(err?.message).includes('stories')) {
+            await ensureStoriesTable(sql);
+            const rows = await sql`
+              SELECT * FROM stories WHERE slug = ${slug} AND published = TRUE LIMIT 1;
+            `;
+            if (!rows[0]) return jsonResponse({ error: 'Story not found' }, 404);
+            return jsonResponse(normalizeStoryRow(rows[0]));
+          }
+          throw err;
+        }
+      }
+      const found = fallbackData.stories.find((s) => s.slug === slug && s.published !== false);
+      if (!found) return jsonResponse({ error: 'Story not found' }, 404);
+      return jsonResponse(found);
     }
 
     // ----------------------------------------------------
@@ -1129,6 +1256,201 @@ export async function handleApiRequest(request: Request, env: ApiEnv = {}): Prom
             return jsonResponse({ success: true });
           }
           fallbackData.team = fallbackData.team.filter((m) => m.id !== id);
+          return jsonResponse({ success: true });
+        }
+      }
+
+      // ADMIN STORIES & FIELD NEWS CRUD
+      if (path === '/api/admin/stories' && method === 'GET') {
+        if (sql) {
+          try {
+            const rows = await sql`
+              SELECT * FROM stories ORDER BY display_order ASC, created_at DESC;
+            `;
+            return jsonResponse(rows.map(normalizeStoryRow));
+          } catch (err: any) {
+            if (err?.code === '42P01' || String(err?.message).includes('stories')) {
+              await ensureStoriesTable(sql);
+              const rows = await sql`
+                SELECT * FROM stories ORDER BY display_order ASC, created_at DESC;
+              `;
+              return jsonResponse(rows.map(normalizeStoryRow));
+            }
+            throw err;
+          }
+        }
+        return jsonResponse(
+          [...fallbackData.stories].sort((a, b) => (a.display_order || 0) - (b.display_order || 0))
+        );
+      }
+
+      if (path === '/api/admin/stories' && method === 'POST') {
+        const reqBody = await parseBody(request);
+        const {
+          title,
+          slug,
+          category,
+          summary,
+          body,
+          image,
+          gallery,
+          featured,
+          published,
+          display_order,
+        } = reqBody;
+
+        if (!title || !category || !summary) {
+          return jsonResponse({ error: 'Title, category, and summary are required' }, 400);
+        }
+
+        const safeSlug =
+          (slug || title)
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-|-$/g, '') || `story-${Date.now()}`;
+        const bodyArr = Array.isArray(body)
+          ? body.filter((p: string) => Boolean(String(p).trim()))
+          : String(body || '')
+              .split(/\n\s*\n/)
+              .map((p) => p.trim())
+              .filter(Boolean);
+        const coverImage = image || (Array.isArray(gallery) && gallery[0]) || '/images/field/childrens-day-books.jpg';
+        const galleryArr = Array.isArray(gallery) && gallery.length > 0 ? gallery : [coverImage];
+
+        if (sql) {
+          try {
+            const [created] = await sql`
+              INSERT INTO stories (slug, title, category, summary, body, image, gallery, featured, published, display_order)
+              VALUES (
+                ${safeSlug},
+                ${title},
+                ${category},
+                ${summary},
+                ${JSON.stringify(bodyArr)}::jsonb,
+                ${coverImage},
+                ${JSON.stringify(galleryArr)}::jsonb,
+                ${Boolean(featured)},
+                ${published !== false},
+                ${Number(display_order) || 1}
+              )
+              RETURNING *;
+            `;
+            return jsonResponse(normalizeStoryRow(created), 201);
+          } catch (err: any) {
+            if (err?.code === '42P01' || String(err?.message).includes('stories')) {
+              await ensureStoriesTable(sql);
+              const [created] = await sql`
+                INSERT INTO stories (slug, title, category, summary, body, image, gallery, featured, published, display_order)
+                VALUES (
+                  ${safeSlug},
+                  ${title},
+                  ${category},
+                  ${summary},
+                  ${JSON.stringify(bodyArr)}::jsonb,
+                  ${coverImage},
+                  ${JSON.stringify(galleryArr)}::jsonb,
+                  ${Boolean(featured)},
+                  ${published !== false},
+                  ${Number(display_order) || 1}
+                )
+                RETURNING *;
+              `;
+              return jsonResponse(normalizeStoryRow(created), 201);
+            }
+            throw err;
+          }
+        }
+
+        const newStory = {
+          id: 'story_' + crypto.randomUUID(),
+          slug: safeSlug,
+          title,
+          category,
+          summary,
+          body: bodyArr,
+          image: coverImage,
+          gallery: galleryArr,
+          featured: Boolean(featured),
+          published: published !== false,
+          display_order: Number(display_order) || 1,
+          created_at: new Date().toISOString(),
+        };
+        fallbackData.stories.unshift(newStory);
+        return jsonResponse(newStory, 201);
+      }
+
+      if (path.startsWith('/api/admin/stories/')) {
+        const id = decodeURIComponent(path.slice('/api/admin/stories/'.length));
+        if (method === 'PUT') {
+          const reqBody = await parseBody(request);
+          const {
+            title,
+            slug,
+            category,
+            summary,
+            body,
+            image,
+            gallery,
+            featured,
+            published,
+            display_order,
+          } = reqBody;
+
+          const bodyArr =
+            body === undefined
+              ? null
+              : Array.isArray(body)
+                ? body.filter((p: string) => Boolean(String(p).trim()))
+                : String(body)
+                    .split(/\n\s*\n/)
+                    .map((p) => p.trim())
+                    .filter(Boolean);
+          const galleryArr =
+            gallery === undefined
+              ? null
+              : Array.isArray(gallery)
+                ? gallery.filter(Boolean)
+                : [];
+
+          if (sql) {
+            const [updated] = await sql`
+              UPDATE stories
+              SET
+                slug = COALESCE(${slug ?? null}, slug),
+                title = COALESCE(${title ?? null}, title),
+                category = COALESCE(${category ?? null}, category),
+                summary = COALESCE(${summary ?? null}, summary),
+                body = COALESCE(${bodyArr ? JSON.stringify(bodyArr) : null}::jsonb, body),
+                image = COALESCE(${image ?? null}, image),
+                gallery = COALESCE(${galleryArr ? JSON.stringify(galleryArr) : null}::jsonb, gallery),
+                featured = COALESCE(${featured ?? null}, featured),
+                published = COALESCE(${published ?? null}, published),
+                display_order = COALESCE(${display_order ?? null}, display_order),
+                updated_at = NOW()
+              WHERE id = ${id}
+              RETURNING *;
+            `;
+            if (!updated) return jsonResponse({ error: 'Story not found' }, 404);
+            return jsonResponse(normalizeStoryRow(updated));
+          }
+
+          const index = fallbackData.stories.findIndex((s) => s.id === id || s.slug === id);
+          if (index === -1) return jsonResponse({ error: 'Story not found' }, 404);
+          fallbackData.stories[index] = {
+            ...fallbackData.stories[index],
+            ...reqBody,
+            ...(bodyArr ? { body: bodyArr } : {}),
+            ...(galleryArr ? { gallery: galleryArr } : {}),
+          };
+          return jsonResponse(fallbackData.stories[index]);
+        }
+
+        if (method === 'DELETE') {
+          if (sql) {
+            await sql`DELETE FROM stories WHERE id = ${id};`;
+            return jsonResponse({ success: true });
+          }
+          fallbackData.stories = fallbackData.stories.filter((s) => s.id !== id && s.slug !== id);
           return jsonResponse({ success: true });
         }
       }

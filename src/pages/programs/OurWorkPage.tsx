@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Compass, HandHeart, Handshake, Leaf, ShieldCheck } from 'lucide-react';
 import { PageHero, Reveal, SectionHeading } from '@/components/layout/SiteChrome';
-import { ACTIVITIES, FOCUS_AREAS, IMG } from '@/content/organization';
+import { ACTIVITIES, Activity, FOCUS_AREAS, IMG } from '@/content/organization';
 import { api, SitePage } from '@/services/api';
 import Seo from '@/components/seo/Seo';
 
@@ -31,9 +31,16 @@ const AREAS = [
 
 export default function OurWorkPage() {
   const [page, setPage] = useState<SitePage | null>(null);
+  const [stories, setStories] = useState<Activity[]>(ACTIVITIES);
 
   useEffect(() => {
     api.getPage('our-work').then(setPage).catch(() => {});
+    api
+      .getPublicStories()
+      .then((data) => {
+        if (Array.isArray(data) && data.length > 0) setStories(data);
+      })
+      .catch(() => {});
   }, []);
 
   const eyebrow = page?.hero_eyebrow || 'Our work';
@@ -96,7 +103,7 @@ export default function OurWorkPage() {
             </SectionHeading>
           </Reveal>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {ACTIVITIES.map((a, i) => (
+            {stories.map((a, i) => (
               <Reveal key={a.slug} delay={i * 80}>
                 <Link
                   to={`/stories/${a.slug}`}

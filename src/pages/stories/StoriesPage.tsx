@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Clock, Newspaper } from 'lucide-react';
 import { PageHero, Reveal } from '@/components/layout/SiteChrome';
 import { ACTIVITIES, Activity, IMG } from '@/content/organization';
+import { api } from '@/services/api';
 import Seo from '@/components/seo/Seo';
 
 function estimateReadTime(activity: Activity) {
@@ -11,19 +12,29 @@ function estimateReadTime(activity: Activity) {
 }
 
 export default function StoriesPage() {
+  const [stories, setStories] = useState<Activity[]>(ACTIVITIES);
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
 
+  useEffect(() => {
+    api
+      .getPublicStories()
+      .then((data) => {
+        if (Array.isArray(data) && data.length > 0) setStories(data);
+      })
+      .catch(() => {});
+  }, []);
+
   const categories = useMemo(
-    () => ['All', ...Array.from(new Set(ACTIVITIES.map((a) => a.category)))],
-    [],
+    () => ['All', ...Array.from(new Set(stories.map((a) => a.category)))],
+    [stories],
   );
 
   const filtered = useMemo(
     () =>
       selectedCategory === 'All'
-        ? ACTIVITIES
-        : ACTIVITIES.filter((a) => a.category === selectedCategory),
-    [selectedCategory],
+        ? stories
+        : stories.filter((a) => a.category === selectedCategory),
+    [selectedCategory, stories],
   );
 
   const leadStory = filtered[0];

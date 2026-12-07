@@ -15,6 +15,7 @@ import {
   X,
   Database,
   ShieldCheck,
+  BookOpen,
 } from 'lucide-react';
 import { useAdminAuth } from '@/context/AdminAuthContext';
 import { api } from '@/services/api';
@@ -41,7 +42,8 @@ export default function AdminLayout() {
   const navItems = [
     { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
     { to: '/admin/pages', label: 'Pages & Content', icon: FileText },
-    { to: '/admin/projects', label: 'Projects & Stories', icon: FolderKanban },
+    { to: '/admin/stories', label: 'Stories & Field News', icon: BookOpen },
+    { to: '/admin/projects', label: 'Projects (Archived)', icon: FolderKanban },
     { to: '/admin/team', label: 'Team Members', icon: UserCheck },
     { to: '/admin/messages', label: 'Messages & Enquiries', icon: Mail },
     { to: '/admin/volunteers', label: 'Volunteers', icon: Users },

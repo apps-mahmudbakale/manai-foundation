@@ -183,6 +183,54 @@ export const TEAM_MEMBERS: TeamMember[] = sortTeamMembers([
 
 export const ACTIVITIES: Activity[] = [
   {
+    slug: 'niger-state-youth-skills-tvet-handover',
+    title: 'Manai Support and Empowerment Foundation Advances Youth Skills Development Under the ACCEL Africa II Project',
+    category: 'Elimination of Child Labour',
+    summary:
+      'As part of the ILO ACCEL Africa II Project, Manai Support and Empowerment Foundation screened, enrolled, and handed over youth beneficiaries aged 15–17 to 13 qualified trade masters across six vocational trades to eliminate child labour in artisanal and small-scale gold mining in Niger State.',
+    body: [
+      'As part of the International Labour Organization’s (ILO) ACCEL Africa II Project, Manai Support and Empowerment Foundation (MSEF) has successfully screened and enrolled young beneficiaries aged 15–17 years, alongside 13 qualified trade masters, for a youth skills acquisition and vocational training programme targeting the elimination of child labour in the artisanal and small-scale gold mining value chain in Niger State.',
+      'The beneficiaries have been matched with their respective trade masters across six different vocational trades and formally handed over for the commencement of their training and Technical and Vocational Education and Training (TVET) journeys.',
+      'The handover ceremony brought together representatives of the Federal Ministry of Labour and Employment, parents and guardians, community leaders, trade masters and other key stakeholders, reaffirming a collective commitment to equipping vulnerable young people with practical skills, promoting sustainable livelihoods and preventing their involvement in child labour.',
+      'Congratulations to all beneficiaries as they embark on this important journey towards skills development, self-reliance and a brighter future!',
+    ],
+    image: '/images/field/tvet-handover-beneficiaries-group.jpg',
+    gallery: [
+      '/images/field/tvet-handover-beneficiaries-group.jpg',
+      '/images/field/tvet-handover-ceremony-wide.jpg',
+      '/images/field/tvet-handover-beneficiaries-desks.jpg',
+      '/images/field/tvet-handover-matching.jpg',
+      '/images/field/tvet-handover-stakeholders.jpg',
+      '/images/field/tvet-handover-leaders.jpg',
+      '/images/field/tvet-handover-team.jpg',
+    ],
+    featured: true,
+  },
+  {
+    slug: 'kuchiko-youth-profiling-ilo-accel-africa-ii',
+    title: 'Manai Profiles Youth Aged 15–17 for Skill Acquisition Under ILO ACCEL Africa II Project',
+    category: 'Elimination of Child Labour',
+    summary:
+      'Manai Support and Empowerment Foundation visited Kuchiko and Kuchiko camp on the 28th of September, 2026 to profile children between the ages of 15 and 17 being considered for youth skill acquisition under the ILO ACCEL Africa Phase II project.',
+    body: [
+      'Manai Support and Empowerment Foundation visited Kuchiko and Kuchiko camp on the 28th of September, 2026 to profile children between the ages of 15 and 17 being considered for youth skill acquisition.',
+      'The exercise forms part of the International Labour Organization’s (ILO) ACCEL Africa Phase II project, which seeks to eliminate child labour in artisanal mining, cocoa farms, and child trafficking while expanding access to decent work and sustainable livelihoods for vulnerable youth in Africa.',
+      'During the visits, the Manai team engaged with the children, their parents and guardians, and community leaders to assess eligibility, document needs, and identify interests that will guide placement into appropriate vocational skills training.',
+      'The profiling is a critical step toward ensuring that selected beneficiaries receive relevant, market-driven skills that will empower them to build a better future for themselves and their communities.',
+      'At Manai Support and Empowerment Foundation, we remain committed to protecting children from exploitation and creating pathways for youth to learn, earn, and thrive.',
+    ],
+    image: '/images/field/kuchiko-youth-profiling-1.jpg',
+    gallery: [
+      '/images/field/kuchiko-youth-profiling-1.jpg',
+      '/images/field/kuchiko-team-group.jpg',
+      '/images/field/kuchiko-youth-registration.jpg',
+      '/images/field/kuchiko-youth-queue.jpg',
+      '/images/field/kuchiko-team-briefing.jpg',
+      '/images/field/kuchiko-youth-interview.jpg',
+    ],
+    featured: true,
+  },
+  {
     slug: 'childrens-day-education-support',
     title: "International Children's Day & learning kit distribution",
     category: 'Education & Child Welfare',

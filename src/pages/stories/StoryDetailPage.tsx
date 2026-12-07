@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { Reveal } from '@/components/layout/SiteChrome';
 import { ACTIVITIES, Activity, IMG } from '@/content/organization';
+import { api } from '@/services/api';
 import Seo from '@/components/seo/Seo';
 
 function estimateReadTime(activity: Activity) {
@@ -23,9 +24,21 @@ function estimateReadTime(activity: Activity) {
 
 export default function StoryDetailPage() {
   const { slug } = useParams<{ slug: string }>();
-  const activity = ACTIVITIES.find((a) => a.slug === slug);
+  const [stories, setStories] = useState<Activity[]>(ACTIVITIES);
+  const [loadedFromApi, setLoadedFromApi] = useState(false);
+  const activity = stories.find((a) => a.slug === slug);
   const [copied, setCopied] = useState(false);
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+
+  useEffect(() => {
+    api
+      .getPublicStories()
+      .then((data) => {
+        if (Array.isArray(data) && data.length > 0) setStories(data);
+      })
+      .catch(() => {})
+      .finally(() => setLoadedFromApi(true));
+  }, []);
 
   useEffect(() => {
     setLightboxIdx(null);
@@ -46,6 +59,14 @@ export default function StoryDetailPage() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [lightboxIdx, activity]);
 
+  if (!activity && !loadedFromApi) {
+    return (
+      <section className="section-pad bg-white">
+        <div className="container-site text-center text-ink-muted">Loading story...</div>
+      </section>
+    );
+  }
+
   if (!activity) {
     return (
       <section className="section-pad bg-white">
@@ -65,7 +86,7 @@ export default function StoryDetailPage() {
     );
   }
 
-  const others = ACTIVITIES.filter((a) => a.slug !== slug).slice(0, 3);
+  const others = stories.filter((a) => a.slug !== slug).slice(0, 3);
   const readTime = estimateReadTime(activity);
 
   const handleShare = async () => {
